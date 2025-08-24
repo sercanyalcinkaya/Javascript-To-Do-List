@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do List</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f0f4f8;
+        margin: 0;
+        padding: 20px;
+      }
+      .card {
+        max-width: 500px;
+        margin: auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+      }
+      h2 {
+        text-align: center;
+        margin-bottom: 15px;
+        color: #0d6efd;
+      }
+      input {
+        width: 70%;
+        padding: 10px;
+        border: 2px solid #0d6efd;
+        border-radius: 8px;
+        outline: none;
+      }
+      button.add {
+        padding: 10px 14px;
+        margin-left: 8px;
+        border: none;
+        border-radius: 8px;
+        background: #198754;
+        color: #fff;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      button.add:hover {
+        background: #157347;
+      }
+      ul {
+        list-style: none;
+        padding: 0;
+        margin-top: 15px;
+      }
+      li {
+        background: #e9ecef;
+        margin: 6px 0;
+        padding: 10px;
+        border-radius: 8px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      li:hover {
+        background: #dee2e6;
+      }
+      li.done {
+        text-decoration: line-through;
+        color: gray;
+        background: #d1e7dd;
+      }
+      .btns {
+        display: flex;
+        gap: 6px;
+      }
+      .del {
+        background: #dc3545;
+        color: #fff;
+        border: none;
+        padding: 6px 10px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      .del:hover {
+        background: #bb2d3b;
+      }
+      .doneBtn {
+        background: #ffc107;
+        color: #000;
+        border: none;
+        padding: 6px 10px;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+      .doneBtn:hover {
+        background: #e0a800;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h2>🎨 To-Do List</h2>
+      <input id="taskInput" type="text" placeholder="Yeni görev gir..." />
+      <button class="add" onclick="addTask()">Ekle</button>
+      <ul id="todoList"></ul>
+    </div>
+
+    <script>
+      const input = document.getElementById("taskInput");
+      const list = document.getElementById("todoList");
+
+      function addTask() {
+        const text = input.value.trim();
+        if (!text) {
+          alert("Boş görev eklenemez!");
+          return;
+        }
+
+        const li = document.createElement("li");
+        li.textContent = text;
+
+        const btnBox = document.createElement("div");
+        btnBox.className = "btns";
+
+        const doneBtn = document.createElement("button");
+        doneBtn.textContent = "Tamam";
+        doneBtn.className = "doneBtn";
+        doneBtn.onclick = (e) => {
+          e.stopPropagation();
+          li.classList.toggle("done");
+        };
+
+        const delBtn = document.createElement("button");
+        delBtn.textContent = "Sil";
+        delBtn.className = "del";
+        delBtn.onclick = (e) => {
+          e.stopPropagation();
+          li.remove();
+        };
+
+        btnBox.append(doneBtn, delBtn);
+        li.appendChild(btnBox);
+        list.appendChild(li);
+
+        input.value = "";
+        input.focus();
+      }
+    </script>
+  </body>
+</html>
